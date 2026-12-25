@@ -1,0 +1,470 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07080c;
+  --color-surface: #12141c;
+  --color-elevated: #1a1d27;
+  --color-fg: #f4f1ea;
+  --color-muted: #9a958c;
+  --color-gold: #f5b942;
+  --color-ember: #ff6a2a;
+  --color-mint: #3ee0a2;
+  --color-danger: #ff5d73;
+  --color-line: #2a2e3a;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  body {
+    background-image: radial-gradient(
+      1100px 640px at 80% -10%,
+      color-mix(in oklab, var(--color-gold) 16%, var(--color-bg)),
+      var(--color-bg) 58%
+    );
+    min-height: 100dvh;
+  }
+
+    input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-gold) 40%, transparent);
+    color: var(--color-bg);
+  }
+}
+
+.card-face {
+  aspect-ratio: 5 / 7;
+}
+
+.pouch {
+  aspect-ratio: 3 / 4;
+}
+
+.tcg-sheet {
+  background: #f4efe2;
+  color: #1c140c;
+}
+
+.rank-grey { background: #8a909a; color: #14161c; }
+.rank-silver { background: #d7dee6; color: #14161c; }
+.rank-blue { background: #2f6fed; color: #f4f1ea; }
+.rank-yellow { background: #f0c400; color: #14161c; }
+.rank-red { background: #d52626; color: #f4f1ea; }
+.rank-purple { background: #7c3aed; color: #f4f1ea; }
+.rank-gold { background: var(--color-gold); color: #14161c; }
+
+.rank-name {
+  padding-bottom: 0.15rem;
+  text-align: center;
+  font-family: var(--font-display);
+  letter-spacing: 0.18em;
+  font-size: 0.65rem;
+  line-height: 1.1;
+}
+
+.sports-court { box-shadow: inset 0 0 0 3px var(--color-gold); }
+.sports-grid { box-shadow: inset 0 0 0 3px var(--color-ember); }
+.sports-pitch { box-shadow: inset 0 0 0 3px var(--color-mint); }
+
+.sports-plate {
+  background: var(--color-elevated);
+}
+
+.card-shell {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  border: 1px solid color-mix(in oklab, var(--color-gold) 40%, var(--color-line));
+  background: var(--color-bg);
+}
+
+.slab-case {
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0.4rem 0.55rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, color-mix(in oklab, white 16%, var(--color-elevated)), var(--color-bg));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, white 28%, transparent),
+    0 16px 36px color-mix(in oklab, black 50%, transparent);
+}
+
+.slab-case .card-shell {
+  flex: 1;
+  min-height: 0;
+}
+
+.slab-grade {
+  margin-bottom: 0.2rem;
+  text-align: center;
+  font-family: var(--font-display);
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  color: var(--color-gold);
+}
+
+.card-back {
+  border: 1px solid var(--color-gold);
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--color-gold) 28%, transparent), transparent 48%),
+    repeating-linear-gradient(45deg, #161820 0 10px, #0c0e14 10px 20px);
+}
+
+.pack-float {
+  animation: pack-float 2.6s ease-in-out infinite;
+}
+
+@keyframes pack-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+.reveal-scene {
+  background: #07080c;
+}
+
+.reveal-hot.reveal-grey {
+  background: radial-gradient(circle at 50% 46%, #5c616b, #07080c 68%);
+}
+.reveal-hot.reveal-silver {
+  background: radial-gradient(circle at 50% 42%, #c5ced8, #10131a 60%);
+}
+.reveal-hot.reveal-blue {
+  background: radial-gradient(circle at 50% 40%, #3d7af2, #07080c 58%);
+}
+.reveal-hot.reveal-yellow {
+  background: radial-gradient(circle at 50% 40%, #f0c400, #1a1404 58%);
+}
+.reveal-hot.reveal-red {
+  background: radial-gradient(circle at 50% 40%, #e23b3b, #160606 56%);
+}
+.reveal-hot.reveal-purple {
+  background: radial-gradient(circle at 50% 38%, #8b4cf0, #0c0616 55%);
+}
+.reveal-hot.reveal-gold {
+  background: radial-gradient(circle at 50% 34%, #fff4cc, #f5b942 30%, #07080c 64%);
+}
+
+.rank-seam {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+  filter: blur(8px);
+  animation: seam-open 0.7s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes seam-open {
+  from {
+    opacity: 0.3;
+    width: 4px;
+  }
+  to {
+    opacity: 1;
+    width: 72px;
+  }
+}
+
+.rank-spark {
+  position: absolute;
+  top: 42%;
+  width: 7px;
+  height: 12px;
+  border-radius: 1px;
+  animation: spark-out 1s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes spark-out {
+  from {
+    transform: translateY(10px) scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-160px) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+.spark-grey { background: #8a909a; }
+.spark-silver { background: #d7dee6; }
+.spark-blue { background: #3d7af2; }
+.spark-yellow { background: #f0c400; }
+.spark-red { background: #e23b3b; }
+.spark-purple { background: #8b4cf0; }
+.spark-gold { background: #f5b942; }
+
+.rip-flash {
+  position: absolute;
+  inset: 0;
+  animation: flash 0.75s ease-out forwards;
+  pointer-events: none;
+}
+
+.flash-grey { background: radial-gradient(circle at 50% 45%, #d5d8de, transparent 58%); }
+.flash-silver { background: radial-gradient(circle at 50% 45%, #ffffff, #d7dee6 35%, transparent 62%); }
+.flash-blue { background: radial-gradient(circle at 50% 45%, #d6e6ff, #3d7af2 36%, transparent 64%); }
+.flash-yellow { background: radial-gradient(circle at 50% 45%, #fff6c2, #f0c400 34%, transparent 64%); }
+.flash-red { background: radial-gradient(circle at 50% 45%, #ffd0d0, #e23b3b 36%, transparent 64%); }
+.flash-purple { background: radial-gradient(circle at 50% 45%, #ead9ff, #8b4cf0 36%, transparent 64%); }
+.flash-gold { background: radial-gradient(circle at 50% 45%, #fff, #f5b942 32%, transparent 66%); }
+
+.glow-grey { filter: drop-shadow(0 0 16px #8a909a); }
+.glow-silver { filter: drop-shadow(0 0 18px #d7dee6); }
+.glow-blue { filter: drop-shadow(0 0 22px #3d7af2); }
+.glow-yellow { filter: drop-shadow(0 0 24px #f0c400); }
+.glow-red { filter: drop-shadow(0 0 26px #e23b3b); }
+.glow-purple { filter: drop-shadow(0 0 28px #8b4cf0); }
+.glow-gold { filter: drop-shadow(0 0 34px #f5b942); }
+
+@keyframes flash {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.scene-spark {
+  background:
+    radial-gradient(circle at 50% 38%, color-mix(in oklab, var(--color-gold) 32%, transparent), transparent 46%),
+    radial-gradient(circle at 80% 80%, color-mix(in oklab, var(--color-ember) 22%, transparent), transparent 40%),
+    #05060a;
+}
+
+.scene-court,
+.scene-gridiron,
+.scene-diamond {
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--color-ember) 35%, transparent), transparent 50%),
+    radial-gradient(ellipse at 50% 100%, color-mix(in oklab, var(--color-gold) 12%, transparent), transparent 42%),
+    #07080c;
+}
+
+.scene-tide {
+  background:
+    radial-gradient(circle at 50% 70%, color-mix(in oklab, var(--color-mint) 28%, transparent), transparent 48%),
+    #041416;
+}
+
+.scene-timepiece {
+  background:
+    radial-gradient(circle at 50% 40%, color-mix(in oklab, var(--color-gold) 22%, transparent), transparent 50%),
+    #0a0907;
+}
+
+.star,
+.bubble {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.star {
+  width: 2px;
+  height: 2px;
+  background: var(--color-fg);
+}
+
+.bubble {
+  width: 6px;
+  height: 6px;
+  border: 1px solid color-mix(in oklab, var(--color-mint) 70%, white);
+  animation-name: rise-bubble;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-bubble {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-80px);
+    opacity: 0.8;
+  }
+}
+
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card {
+  position: relative;
+  width: 16rem;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.flip-card.is-back {
+  transform: rotateY(180deg) scale(0.92);
+}
+
+.flip-card.is-face {
+  transform: rotateY(0deg) scale(1);
+}
+
+.flip-card .face,
+.flip-card .back {
+  backface-visibility: hidden;
+}
+
+.flip-card .back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.pouch {
+  aspect-ratio: 3 / 4;
+}
+
+.foil-sheen {
+  background-image: linear-gradient(
+    110deg,
+    transparent 28%,
+    color-mix(in oklab, var(--color-gold) 70%, white) 46%,
+    transparent 62%
+  );
+  background-size: 220% 100%;
+  animation: foil 2.8s linear infinite;
+}
+
+@keyframes foil {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes tear-left {
+  to {
+    transform: translate(-46%, -8%) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes tear-right {
+  to {
+    transform: translate(46%, 6%) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes card-in {
+  from {
+    transform: rotateY(92deg) scale(0.9);
+    opacity: 0.4;
+  }
+  to {
+    transform: rotateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.anim-tear-left {
+  animation: tear-left 0.55s ease-in forwards;
+}
+
+.anim-tear-right {
+  animation: tear-right 0.55s ease-in forwards;
+}
+
+.anim-card-in {
+  animation: card-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: center;
+}
+
+.anim-rise {
+  animation: rise 0.35s ease-out both;
+}
+
+.confetti-bit {
+  position: absolute;
+  top: 38%;
+  width: 0.45rem;
+  height: 0.7rem;
+  border-radius: 1px;
+  animation: pop 0.9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foil-sheen,
+  .anim-tear-left,
+  .anim-tear-right,
+  .anim-card-in,
+  .anim-rise,
+  .confetti-bit,
+  .pack-float,
+  .star,
+  .bubble,
+  .rip-flash,
+  .rank-spark,
+  .rank-seam {
+    animation: none !important;
+  }
+}

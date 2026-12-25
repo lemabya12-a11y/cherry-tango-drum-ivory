@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Mega Rips">
+  <rect width="32" height="32" rx="7" fill="#07080c"/>
+  <rect x="4" y="4.5" width="16" height="21" rx="2.6" fill="#12141c" stroke="#f5b942" stroke-width="1.25"/>
+  <rect x="11.5" y="7.5" width="16.5" height="21" rx="2.6" fill="#181b24" stroke="#f4f1ea" stroke-width="1.15"/>
+  <path fill="#f5b942" d="M14.2 23.6V12.2h2.35l2.95 5.15 2.95-5.15h2.35v11.4h-2.2v-6.55l-3.1 5.15-3.1-5.15v6.55z"/>
+</svg>

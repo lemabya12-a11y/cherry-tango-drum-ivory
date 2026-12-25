@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Mega Rips",
+      "hasCanvas": false,
+      "bodyTextLen": 3118,
+      "bodyTextHash": "cdee42ec3bed05a363a0463145addcc34b8213b84c665b1e4b58e66f779eb335",
+      "bodyTextPrefix": "MEGA RIPS MEGA RIPS BALANCE $50 Shop Hits Vault Wallet You 18+ ·",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Mega Rips",
+      "hasCanvas": false,
+      "bodyTextLen": 3017,
+      "bodyTextHash": "91ed309bd9a72c3722067fa0ece612a0b9b5fe2ff53b303f72d37448a138ea24",
+      "bodyTextPrefix": "MEGA RIPS Shop · chase the grail MR $50 18+Mega Rips demo. Pack ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

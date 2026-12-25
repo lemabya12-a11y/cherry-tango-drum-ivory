@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Mega Rips",
+      "hasCanvas": false,
+      "bodyTextLen": 2242,
+      "bodyTextHash": "9702604566df1c6ea1df90d0c1383c3bdf282f15864308d446198224df31db13",
+      "bodyTextPrefix": "MEGA RIPS MEGA RIPS BALANCE $50 Shop Hits Vault Wallet You 18+ ·",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Mega Rips",
+      "hasCanvas": false,
+      "bodyTextLen": 28,
+      "bodyTextHash": "b15dde1d275b8c54912e4d60233d5b8d22b02231c4a6ad21b5eebe9e26fa26ac",
+      "bodyTextPrefix": "MEGA RIPS Opening Mega Rips…",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text changed (3118 -> 2242 chars, hash mismatch)",
+    "mobile: body text collapsed (3017 -> 28 chars)"
+  ]
+}
